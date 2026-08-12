@@ -49,17 +49,18 @@
   <div class="card">
     <strong>Short version:</strong> Verithe has no accounts, and we never ask for
     your name, email, or phone number. Your progress lives on your device. Two
-    things do leave it: the <strong>Galaxy Ranking</strong> sends a nickname you
-    choose, your country code, and your score so the leaderboard can exist, and
-    the free version shows <strong>ads from Google AdMob</strong>. You can wipe
-    your ranking entry from the app at any time, and the one-time
-    <strong>Remove Ads</strong> purchase stops the ad SDK from ever starting.
+    things can leave it: the <strong>Galaxy Ranking</strong>, which you have to
+    join before anything about you is published, and the <strong>ads from Google
+    AdMob</strong> in the free version. You can erase your ranking entry from the
+    app at any time. The one-time <strong>Remove Ads</strong> purchase removes
+    the full-screen ads between levels; the optional rewarded ads stay, so the ad
+    SDK still runs for those.
   </div>
 
   <p>This policy explains what Verithe (&ldquo;the game&rdquo;) sends, stores,
   and shows. It is written by Erek Studio, a sole proprietorship registered in
   Türkiye, which is the data controller for everything described below. Last
-  updated 11 August 2026.</p>
+  updated 12 August 2026.</p>
 
   <h2>1. What stays on your device</h2>
   <p>Most of the game never leaves your phone. Stored locally, and never sent
@@ -75,13 +76,15 @@
   restore it for you.</p>
 
   <h2>2. The Galaxy Ranking</h2>
-  <p>The leaderboard is the one part of Verithe that needs a server. When you
-  finish a level, the game sends a small snapshot to our own server, run on
-  Cloudflare Workers:</p>
+  <p>The leaderboard is the one part of Verithe that needs a server, and it is
+  <strong>opt-in</strong>: nothing about you is sent until you choose to join and
+  pick a nickname. Decline and the game is unchanged in every other way.</p>
+  <p>Once you have joined, finishing a level sends a small snapshot to our own
+  server, run on Cloudflare Workers:</p>
 
   <table>
     <tr><th>What is sent</th><th>Why</th></tr>
-    <tr><td>A random player ID generated on your device</td><td>So your entry updates instead of duplicating. It is not tied to your phone, your account, or your advertising ID.</td></tr>
+    <tr><td>A player ID issued by our server the first time you join, together with a secret that stays on your device</td><td>So your entry updates instead of duplicating, and so that only your device can change or delete your row. Neither is tied to your phone, your account, or your advertising ID.</td></tr>
     <tr><td>The nickname you typed</td><td>To label your row. Pick anything; there is no requirement that it be your real name, and we would rather it were not.</td></tr>
     <tr><td>Your country code</td><td>Taken from your device's language settings, not from your location or your IP address. Used to show a flag.</td></tr>
     <tr><td>Total stardust and highest level reached</td><td>These are the score.</td></tr>
@@ -94,24 +97,43 @@
   abuse and do not store it alongside your ranking row.</p>
 
   <p><strong>Removing yourself:</strong> Settings &rarr; <em>Reset my data</em>
-  deletes your row from the leaderboard server and wipes the local save in the
-  same step. There is no waiting period and no email to send.</p>
+  deletes your row, your credential and any reports involving you from the
+  server, and wipes the local save in the same step. There is no waiting period
+  and no email to send. If the server cannot be reached, <strong>nothing is
+  deleted at all</strong> and the game tells you so, rather than clearing your
+  device while your name stays on a public board.</p>
+  <p>Your purchase is not part of that erasure. It belongs to your Apple or
+  Google account, not to us, and resetting your data does not revoke it.</p>
+
+  <h2>2b. Other players&rsquo; nicknames</h2>
+  <p>Nicknames are written by the people who choose them, so they are the one
+  place in Verithe where you can see content we did not write. The server
+  rejects a list of slurs and obscenities outright. Beyond that, every row on
+  the board carries a small flag: tap it, or press and hold the row, to report
+  the name and hide it on your device immediately. Reports are reviewed and an
+  unacceptable name is removed from the board.</p>
 
   <h2>3. Anonymous gameplay statistics</h2>
   <p>The game reports coarse events &mdash; a level started, a level finished, an
   ad shown, a purchase completed &mdash; so we can tell which levels are broken or
-  unfairly hard. These carry a session ID, the app version, and the platform. They
-  carry no player ID, no nickname, and no device identifier, so they cannot be
-  traced back to you or joined to your ranking row.</p>
+  unfairly hard. These carry the app version, the platform, and a session ID
+  that is <strong>generated fresh every time the game starts</strong> and is
+  never written to disk. They carry no player ID, no nickname, and no device
+  identifier, so a batch of events cannot be traced back to you or joined to
+  your ranking row.</p>
+  <p>These events are deleted from our server after 30 days.</p>
   <p>This is on by default and there is a switch to turn it off:
   Settings &rarr; <em>Share anonymous stats</em>.</p>
 
   <h2>4. Advertising</h2>
   <p>The free version shows full-screen ads between levels and optional rewarded
   ads you choose to watch for a bonus. These come from
-  <strong>Google AdMob</strong>. To serve them, Google processes data we never see
-  or store, which may include your device's advertising identifier, coarse
-  location derived from your IP address, and general device information.</p>
+  <strong>Google AdMob</strong>. To serve them and to measure them, Google
+  processes data we never see or store. By Google's own declaration for this
+  SDK, that can include your device's advertising identifier and other device
+  IDs, coarse location derived from your IP address, advertising and interaction
+  data, and diagnostic information such as crash and performance data from
+  within the ad SDK.</p>
   <ul>
     <li>In the EEA, UK, and Switzerland you are shown a consent form before any
     ad loads, and you can reopen it any time from Settings &rarr;
@@ -160,9 +182,9 @@
   providers publish.</p>
 
   <h2>9. Retention</h2>
-  <p>A ranking row stays until you delete it. Anonymous statistics are kept in
-  aggregate and are not linked to a person. Anti-abuse records such as one-time
-  request tokens expire within minutes.</p>
+  <p>A ranking row stays until you delete it. Gameplay events are deleted after
+  30 days. Anti-abuse records &mdash; one-time request tokens and per-address
+  request counters &mdash; expire within minutes.</p>
 
   <h2>10. Changes</h2>
   <p>If this policy changes in a way that affects what leaves your device, the
@@ -172,7 +194,7 @@
   <footer>
     Erek Studio · Mustafa Erek · Türkiye ·
     <a href="mailto:mustafasalimerek@gmail.com">mustafasalimerek@gmail.com</a><br>
-    Last updated 11 August 2026.
+    Last updated 12 August 2026.
   </footer>
 </main>
 </body>
