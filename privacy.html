@@ -141,8 +141,11 @@
     anything in the game.</li>
     <li>On iOS you are asked separately whether the game may track you across
     apps. Declining is respected; we do not attempt to work around it.</li>
-    <li>Buying Remove Ads stops the ad SDK from being initialised at all, so no
-    ad request is ever made from your device.</li>
+    <li>Buying Remove Ads ends the ads shown between levels for good. The
+    optional rewarded videos stay available, because they are how a hint or an
+    extra undo can be earned without spending stardust, so the ad SDK is still
+    loaded and still requests an ad when &mdash; and only when &mdash; you
+    choose to watch one.</li>
   </ul>
   <p>Google's handling of that data is governed by its own policy:
   <a href="https://policies.google.com/technologies/partner-sites">How Google
