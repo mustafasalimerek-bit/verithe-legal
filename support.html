@@ -45,70 +45,99 @@
 
   <div class="card">
     Write to <a href="mailto:mustafasalimerek@gmail.com">mustafasalimerek@gmail.com</a>.
-    One person reads it, usually within a day or two. Tell us your device, your
-    OS version, and the level number if it is about a specific board.
+    Tell us your device, OS version and the level number if your question is
+    about a specific board.
   </div>
 
   <h2>I am stuck on a level. Is it actually solvable?</h2>
-  <p>Yes. Every one of the 500 levels was solved by the game's own solver before
-  shipping, and a build where any level fails that check does not go out. If a
-  board looks impossible it has a solution you have not found yet &mdash; the
-  hint and the undo exist for exactly that moment.</p>
+  <p>Yes. The release check replays the shipped solutions for all 500
+  campaign levels. If you're stuck, try a hint or undo.</p>
 
-  <h2>I paid for Remove Ads but I still see ads</h2>
+  <h2>I paid for Remove Ads but still see ads between levels</h2>
+  <p>Remove Ads stops interstitials. Rewarded ads and their advance loading
+  remain available. The game only opens a rewarded ad when you choose to
+  watch it.</p>
   <p>Open Settings and tap <strong>Restore Purchases</strong>. That re-asks the
   store whether your account owns it. Make sure you are signed in with the same
   Apple ID or Google account you bought it with &mdash; the purchase follows the
   account, not the phone.</p>
 
   <h2>I changed phones and my progress is gone</h2>
-  <p>Verithe has no accounts and no cloud save, so progress lives on the device
-  and does not travel. Your <strong>purchase</strong> does travel: restore it
-  with the button above. We cannot recover a lost save, and we would rather say
-  so plainly than pretend otherwise.</p>
+  <p>Verithe saves progress on the device and has no game account or cloud
+  save. Android Auto Backup, Android device transfer or an iOS system
+  backup may bring a save over, depending on your device and backup settings.
+  We cannot recover a lost save.
+  You can restore Remove Ads separately using the same store account.</p>
 
   <h2>How do I get off the leaderboard?</h2>
   <p>Settings &rarr; <strong>Reset my data</strong>. It deletes your row from the
-  ranking server and clears the local save in the same step. If the server cannot
-  be reached, nothing is deleted at all and the game says so &mdash; a half
-  deletion that leaves your name on a public board is worse than none. Your
-  purchase is not affected either way. It cannot be undone.</p>
+  ranking server and clears the local save. It does not erase previously
+  collected Google Analytics or AdMob data. If the app needs to contact the
+  server and cannot confirm deletion, it keeps the local save and asks you
+  to try again. Resetting cannot be undone. The purchase stays with your
+  store account. Android 1.0.4 keeps your statistics choice. On
+  iOS 1.0.3, check the switch again after resetting because it returns
+  to on.</p>
+
+  <h2>What does the public ranking show?</h2>
+  <p>The ranking service returns your stable player ID alongside your
+  nickname, country code when available, score, highest campaign level
+  cleared, supporter status and rank. Your private signing secret stays
+  out of the public response. See the <a href="./privacy.html">privacy
+  policy</a> for details.</p>
 
   <h2>Someone&rsquo;s nickname is offensive</h2>
-  <p>Tap the small flag on their row, or press and hold it. That reports the name
-  for review and hides it on your device straight away, whether or not you have a
-  connection.</p>
+  <p>Tap the flag on their row or press and hold the row. <em>Hide this name</em>
+  hides the row on your device. <em>Report this name</em> also tries to send a
+  report for moderation. Connect before reporting. The app shows
+  &ldquo;Reported, and hidden for you&rdquo; even if delivery fails.
+  The row is hidden on your device and an offline report is not resent.
+  If you already hid the row offline, email us with the nickname.</p>
 
   <h2>My leaderboard row stopped updating</h2>
-  <p>Two likely reasons. Either the device was offline when the game last tried
-  &mdash; it retries the next time you finish a level, so play one more and it
-  should catch up &mdash; or the row was frozen for a score jump the server
-  judged impossible. A frozen row stops appearing on the board and keeps all of
-  your progress. If you think a freeze was wrong, write to us with your
-  nickname.</p>
+  <p>If you were offline, reconnect and finish another campaign level. The
+  game can send an updated progress snapshot then. A row can also disappear
+  if the server freezes it for an impossible score change. This does not wipe
+  your save. If you think a freeze was wrong, write to us with your nickname.</p>
 
   <h2>Can I change my nickname?</h2>
-  <p>Yes, in Settings. The leaderboard row updates on your next completed level.</p>
+  <p>Open Galaxy Ranking and tap the pencil in the top bar. If prompted,
+  agree to join the ranking. Save the new nickname. The app immediately tries
+  to update your public row. If the update fails while offline, reconnect and
+  finish another campaign level to let the game send the new nickname.</p>
 
-  <h2>How do I turn off the anonymous statistics?</h2>
-  <p>Settings &rarr; <strong>Share anonymous stats</strong>. It is a plain switch,
-  no consequences for turning it off. What those events contain is spelled out in
-  the <a href="./privacy.html">privacy policy</a>.</p>
+  <h2>How do I turn off gameplay statistics?</h2>
+  <p>In Settings, turn off <strong>Share gameplay statistics</strong>
+  on Android 1.0.4. The app drops queued Worker events, cancels
+  requests still in progress and stops retries. A request already sent
+  can still arrive. Re-enabling the switch starts a fresh queue.</p>
+  <p>On iOS 1.0.3, turn off <strong>Share anonymous play stats</strong>.
+  Its subtitle says &ldquo;no personal data,&rdquo; but the statistics can
+  include identifiers. A batch in progress can still send or retry.
+  Turning the switch back on can send previously queued events.</p>
+  <p>Both versions stop recording new events and ask Firebase to disable
+  collection. Firebase starts off on a fresh install and can remember
+  its previous setting across launches. The app reapplies it after
+  the startup privacy checks. See the <a href="./privacy.html">privacy
+  policy</a> for when enabling collection is allowed on each version.</p>
 
   <h2>Ads and privacy choices in Europe</h2>
-  <p>Settings &rarr; <strong>Privacy options</strong> reopens the consent form.
-  It only appears where the rules require it.</p>
+  <p>Settings &rarr; <strong>Ad privacy options</strong> reopens the consent form.
+  This option appears when Google makes the form available to reopen.
+  Android 1.0.4 discards cached ads after a privacy change. iOS 1.0.3
+  may still show an earlier cached rewarded ad and attempt another load
+  after withdrawal. Firebase advertising consent is separate from
+  AdMob. See the <a href="./privacy.html">privacy policy</a>.</p>
 
   <h2>Refunds</h2>
-  <p>Refunds are issued by Apple and Google, not by us &mdash; use
-  <em>Report a Problem</em> on the App Store or the refund form in Google Play.
-  Tell us as well if something went wrong; we can often explain what happened
-  even when we cannot reverse it.</p>
+  <p>Use Apple's <em>Report a Problem</em> or Google Play's refund request
+  form. If something went wrong with the game or your purchase, you can
+  also contact us for help.</p>
 
   <footer>
     Erek Studio · Mustafa Erek · Türkiye ·
     <a href="mailto:mustafasalimerek@gmail.com">mustafasalimerek@gmail.com</a><br>
-    Last updated 12 August 2026.
+    Last updated 5 December 2026.
   </footer>
 </main>
 </body>
